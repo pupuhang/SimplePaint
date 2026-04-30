@@ -120,7 +120,7 @@ namespace SimplePaint
 
             using (Pen previewPen = new Pen(currentColor, currentLineWidth * zoomRate))
             {
-                DrawShape(e.Graphics, previewPen, startPoint, endPoint);
+                DrawShape(e.Graphics, previewPen, previewStart, previewEnd); // 확대/축소된 화면 좌표로 미리보기
             }
 
         }
