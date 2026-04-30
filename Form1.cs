@@ -139,5 +139,41 @@ namespace SimplePaint
                 Math.Abs(p1.Y - p2.Y) // 높이 계산
             );
         }
+
+        private void btnSaveFile_Click(object sender, EventArgs e)
+        {
+            if (canvasBitmap == null) // 저장할 캔버스 검사
+            {
+                MessageBox.Show("저장할 그림이 없습니다.");
+                return;
+            }
+            using (SaveFileDialog dlg = new SaveFileDialog())
+            {
+                dlg.Title = "그림 저장";
+                dlg.Filter = "PNG 파일|*.png|JPG 파일|*.jpg|BMP 파일|*.bmp";
+                dlg.FileName = "drawing.png";
+
+                if (dlg.ShowDialog() == DialogResult.OK)
+                {
+                    ImageFormat format = ImageFormat.Png; // 기본 저장 형식
+
+                    if (dlg.FilterIndex == 1) // PNG 선택
+                    {
+                        format = ImageFormat.Png;
+                    }
+                    else if (dlg.FilterIndex == 2) // JPG 선택
+                    {
+                        format = ImageFormat.Jpeg;
+                    }
+                    else if (dlg.FilterIndex == 3) // BMP 선택
+                    {
+                        format = ImageFormat.Bmp;
+                    }
+
+                    canvasBitmap.Save(dlg.FileName, format); // 선택한 형식으로 이미지 저장
+                    MessageBox.Show("이미지 저장이 완료되었습니다.");
+                }
+            }
+        }
     }
 }
