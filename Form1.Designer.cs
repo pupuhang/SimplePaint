@@ -218,7 +218,7 @@
             // 
             trbZoom.Location = new Point(17, 26);
             trbZoom.Maximum = 200;
-            trbZoom.Minimum = 50;
+            trbZoom.Minimum = 25;
             trbZoom.Name = "trbZoom";
             trbZoom.Size = new Size(130, 56);
             trbZoom.TabIndex = 7;
