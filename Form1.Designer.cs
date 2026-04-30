@@ -41,11 +41,17 @@
             btnOpenFile = new Button();
             btnSaveFile = new Button();
             picCanvas = new PictureBox();
+            pnlCanvas = new Panel();
+            trbZoom = new TrackBar();
+            groupBox4 = new GroupBox();
             groupBox1.SuspendLayout();
             groupBox2.SuspendLayout();
             groupBox3.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)trbLineWidth).BeginInit();
             ((System.ComponentModel.ISupportInitialize)picCanvas).BeginInit();
+            pnlCanvas.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)trbZoom).BeginInit();
+            groupBox4.SuspendLayout();
             SuspendLayout();
             // 
             // lblAppName
@@ -168,6 +174,7 @@
             btnOpenFile.TabIndex = 3;
             btnOpenFile.Text = "열기";
             btnOpenFile.UseVisualStyleBackColor = false;
+            btnOpenFile.Click += btnOpenFile_Click;
             // 
             // btnSaveFile
             // 
@@ -184,12 +191,12 @@
             // 
             // picCanvas
             // 
-            picCanvas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             picCanvas.BackColor = Color.White;
             picCanvas.BorderStyle = BorderStyle.FixedSingle;
-            picCanvas.Location = new Point(12, 146);
+            picCanvas.Location = new Point(0, 0);
             picCanvas.Name = "picCanvas";
-            picCanvas.Size = new Size(776, 292);
+            picCanvas.Size = new Size(776, 289);
+            picCanvas.SizeMode = PictureBoxSizeMode.StretchImage;
             picCanvas.TabIndex = 5;
             picCanvas.TabStop = false;
             picCanvas.Paint += picCanvas_Paint;
@@ -197,12 +204,45 @@
             picCanvas.MouseMove += picCanvas_MouseMove;
             picCanvas.MouseUp += picCanvas_MouseUp;
             // 
+            // pnlCanvas
+            // 
+            pnlCanvas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            pnlCanvas.AutoScroll = true;
+            pnlCanvas.Controls.Add(picCanvas);
+            pnlCanvas.Location = new Point(2, 146);
+            pnlCanvas.Name = "pnlCanvas";
+            pnlCanvas.Size = new Size(798, 303);
+            pnlCanvas.TabIndex = 6;
+            // 
+            // trbZoom
+            // 
+            trbZoom.Location = new Point(17, 26);
+            trbZoom.Maximum = 200;
+            trbZoom.Minimum = 50;
+            trbZoom.Name = "trbZoom";
+            trbZoom.Size = new Size(130, 56);
+            trbZoom.TabIndex = 7;
+            trbZoom.TickFrequency = 25;
+            trbZoom.Value = 100;
+            trbZoom.ValueChanged += trbZoom_ValueChanged;
+            // 
+            // groupBox4
+            // 
+            groupBox4.Controls.Add(trbZoom);
+            groupBox4.Location = new Point(609, 2);
+            groupBox4.Name = "groupBox4";
+            groupBox4.Size = new Size(153, 67);
+            groupBox4.TabIndex = 8;
+            groupBox4.TabStop = false;
+            groupBox4.Text = "사진 확대/축소";
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(9F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(picCanvas);
+            ClientSize = new Size(800, 447);
+            Controls.Add(groupBox4);
+            Controls.Add(pnlCanvas);
             Controls.Add(btnSaveFile);
             Controls.Add(btnOpenFile);
             Controls.Add(groupBox3);
@@ -217,6 +257,10 @@
             groupBox3.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)trbLineWidth).EndInit();
             ((System.ComponentModel.ISupportInitialize)picCanvas).EndInit();
+            pnlCanvas.ResumeLayout(false);
+            ((System.ComponentModel.ISupportInitialize)trbZoom).EndInit();
+            groupBox4.ResumeLayout(false);
+            groupBox4.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -235,5 +279,8 @@
         private Button btnOpenFile;
         private Button btnSaveFile;
         private PictureBox picCanvas;
+        private Panel pnlCanvas;
+        private TrackBar trbZoom;
+        private GroupBox groupBox4;
     }
 }
